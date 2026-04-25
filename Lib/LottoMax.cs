@@ -89,12 +89,14 @@ namespace SeleniumLottoDataApp.Lib
             var lotto = db.LottoMax.ToList().Last();
             var lastLottoType = db.LottoTypes
                 .Where(x => x.LottoName == (int)LottoNames.LottoMax)
-                .OrderByDescending(d => d.DrawNumber).First();
+                .OrderBy(d => d.DrawNumber).Last();
 
             if (lotto.DrawNumber == lastLottoType.DrawNumber) return;
 
-            var prevDraw = db.Numbers.Where(x => x.LottoTypeId == lastLottoType.Id)
-                                        .OrderBy(n => n.Value).ToArray();
+            var prevDraw = db.Numbers
+                .Where(x => x.LottoTypeId == lastLottoType.Id)
+                .OrderBy(n => n.Value)
+                .ToList();
 
             // Store to LottoType table
             LottoType lottoType = new LottoType
@@ -110,7 +112,7 @@ namespace SeleniumLottoDataApp.Lib
             //Store to Numbers table
             List<Number> numbers = new List<Number>();
             //for (int i = 1; i <= (int)LottoNumberRange.LottoMax; i++)
-            for (int i = 1; i <= (int)LottoNumberRange.LottoMax; i++)
+            for (int i = 1; i <= lastLottoType.NumberRange; i++)
             {
                 Number number = new Number
                 {

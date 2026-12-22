@@ -23,32 +23,21 @@ namespace SeleniumLottoDataApp.Lib
 
         private DateTime searchDrawDate()
         {
-            var tds = Driver.FindElements(By.ClassName("product-date-picker__draw-date"));
-            var txt = tds.First().Text;
-            var ta = txt.Split(',');
-            var year = ta[2];
-            var da = ta[1].Split();
-            var mon = DicDateShort3[da[1].ToUpper()];
-            var day = da[2];
-            var dat = $"{year}-{mon}-{day}";
-            return DateTime.Parse(dat);
-
+            var dat = Driver.FindElements(By.ClassName("r-ueyrd6"));
+            var arr = dat[0].Text.Split();
+            var da = arr[3] + '-' + DicDateShort3[arr[1].ToUpper()] + "-" + arr[2].Trim(',');
+            return DateTime.Parse(da);
         }
 
         private List<string> searchDrawNumbers()
         {
-            List<string> numbers = new List<string>();
-            var td = Driver.FindElements(By.ClassName("product-winning-numbers__numbers-list")).First();
-            var lis = td.FindElements(By.TagName("li"));
-            foreach (var li in lis)
+            List<string> NList = new List<string>();
+            var list = Driver.FindElements(By.ClassName("r-nwxazl"));
+            foreach (var lst in list.Take(8))
             {
-                numbers.Add(li.Text);
+                NList.Add(lst.Text);
             }
-
-            var grand = Driver.FindElements(By.ClassName("product-winning-numbers__bonus-number_dgrd")).First();
-            numbers.Add(grand.Text);
-            return numbers;
-
+            return NList;
         }
 
 

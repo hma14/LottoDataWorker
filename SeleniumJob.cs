@@ -22,30 +22,29 @@ namespace LottoDataWorker
 
             try
             {
-                using (var driver = new ChromeDriver())
-                {
-                    // BC lotto
-                    LottoBase obj = new LottoMAX(_context);
-                    obj.InsertDb();
-                    obj.InsertLottTypeTable();
 
-                    obj = new Lottery649(_context);
-                    obj.InsertDb();
-                    obj.InsertLottTypeTable();
+                //BC lotto
+                LottoBase obj = new LottoMAX(_context);
+                obj.InsertDb();
+                obj.InsertLottTypeTable();
 
-                    obj = new LottoBC49(_context);
-                    obj.InsertDb();
-                    obj.InsertLottTypeTable();
+                obj = new Lottery649(_context);
+                obj.InsertDb();
+                obj.InsertLottTypeTable();
 
-                    obj = new LottoDailyGrand(_context);
-                    obj.InsertDb();
-                    obj.InsertLottTypeTable();
+                obj = new LottoBC49(_context);
+                obj.InsertDb();
+                obj.InsertLottTypeTable();
 
-                    obj = new LottoDailyGrand_GrandNumber(_context);
-                    obj.InsertLottTypeTable();
+                obj = new LottoDailyGrand(_context);
+                obj.InsertDb();
+                obj.InsertLottTypeTable();
 
-                    obj.CloseDriver();
-                }
+                obj = new LottoDailyGrand_GrandNumber(_context);
+                obj.InsertLottTypeTable();
+
+                obj.CloseDriver();
+                
             }
             catch (Exception ex)
             {

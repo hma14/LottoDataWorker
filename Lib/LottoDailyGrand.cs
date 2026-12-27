@@ -17,14 +17,14 @@ namespace SeleniumLottoDataApp.Lib
     {
         public LottoDailyGrand(LottoDbContext lottoDbContext) : base(lottoDbContext)
         {
-            string url = "https://www.playnow.com/lottery/daily-grand-winning-numbers/";
-            Driver.Navigate().GoToUrl(url);
+            NavigateToPlayNow("https://www.playnow.com/lottery/daily-grand-winning-numbers/");
+            var permission = CheckGeolocationPermission();
         }
 
         private DateTime searchDrawDate()
         {
-            var dat = Driver.FindElements(By.ClassName("r-ueyrd6"));
-            var arr = dat[0].Text.Split();
+            var dat = WaitForDrawDateElement("r-ueyrd6");
+            var arr = dat.Text.Split();
             var da = arr[3] + '-' + DicDateShort3[arr[1].ToUpper()] + "-" + arr[2].Trim(',');
             return DateTime.Parse(da);
         }
@@ -32,7 +32,7 @@ namespace SeleniumLottoDataApp.Lib
         private List<string> searchDrawNumbers()
         {
             List<string> NList = new List<string>();
-            var list = Driver.FindElements(By.ClassName("r-nwxazl"));
+            var list = WaitForDrawDateElements("r-nwxazl"); // Driver.FindElements(By.ClassName("r-nwxazl"));
             foreach (var lst in list.Take(8))
             {
                 NList.Add(lst.Text);
